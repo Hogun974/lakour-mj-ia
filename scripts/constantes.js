@@ -2,13 +2,16 @@
 export const ID = "lakour-mj-ia";
 
 // Modèles proposés. Claude Opus 5.5 par défaut ; le choix appartient au MJ (coût / qualité).
-// Prix Anthropic en dollars par million de jetons (relevés le 06/10/2026) : ils servent
+// Prix Anthropic en dollars par million de jetons (relevés le 28/12/2026) : ils servent
 // uniquement à l'estimation affichée dans la console, la facture fait foi.
 export const MODELES_ANTHROPIC = {
   "claude-opus-5-5": { libelle: "Claude Opus 5.5 (recommandé)", entree: 4, sortie: 20, cacheLecture: 0.2, cacheEcriture: 5, repli: true },
-  "claude-sonnet-5-5": { libelle: "Claude Sonnet 5.5 (moins cher)", entree: 2, sortie: 10, cacheLecture: 0.2, cacheEcriture: 2.5, repli: true },
+  "claude-opus-5-6": { libelle: "Claude Opus 5.6 (nouveau, même prix)", entree: 4, sortie: 20, cacheLecture: 0.2, cacheEcriture: 5, repli: true },
+  "claude-sonnet-5-6": { libelle: "Claude Sonnet 5.6 (nouveau, moins cher)", entree: 2, sortie: 10, cacheLecture: 0.1, cacheEcriture: 2.5, repli: true },
+  "claude-sonnet-5-5": { libelle: "Claude Sonnet 5.5 (moins cher)", entree: 2, sortie: 10, cacheLecture: 0.1, cacheEcriture: 2.5, repli: true },
   "claude-haiku-5-5": { libelle: "Claude Haiku 5.5 (très économique)", entree: 0.1, sortie: 0.5, cacheLecture: 0.01, cacheEcriture: 0.125, repli: false },
-  "claude-fable-5-1": { libelle: "Claude Fable 5.1 (le plus puissant, le plus cher)", entree: 10, sortie: 50, cacheLecture: 0.25, cacheEcriture: 12.5, repli: true }
+  "claude-fable-5-2": { libelle: "Claude Fable 5.2 (le plus puissant)", entree: 8, sortie: 40, cacheLecture: 0.2, cacheEcriture: 10, repli: true },
+  "claude-fable-5-1": { libelle: "Claude Fable 5.1 (le plus cher)", entree: 10, sortie: 50, cacheLecture: 0.25, cacheEcriture: 12.5, repli: true }
 };
 
 // OpenAI : le modèle est un champ libre (leur gamme change souvent) ; ces valeurs ne sont que des suggestions.

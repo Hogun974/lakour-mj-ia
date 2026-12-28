@@ -83,7 +83,7 @@ a simple mode (no AI) and the game is never blocked.
 
 | What | Version | Where |
 |---|---|---|
-| Foundry VTT | **14** (tested with 14.370) | [foundryvtt.com](https://foundryvtt.com) |
+| Foundry VTT | **14** (tested with 14.371) | [foundryvtt.com](https://foundryvtt.com) |
 | A recent browser for the GM | up-to-date Chrome, Edge or Firefox | The vault uses WebCrypto, the voice WebAudio and AudioWorklet. |
 | An API key | optional | [Anthropic](https://console.anthropic.com) for Claude; [OpenAI](https://platform.openai.com) for ChatGPT and, in every case, for voice, listening and images. |
 | Foundry's built-in voice (A/V) | optional | *Audio only* mode, for listening to players and the Veillées voice rooms; *Audio & Video* to show the players' cameras ("Players' cameras allowed" setting). |
@@ -387,8 +387,8 @@ it (`Co-Authored-By` lines).
 
 ## Credits
 
-- **Embedded SDKs** (`vendor/`): [`@anthropic-ai/sdk`](https://github.com/anthropics/anthropic-sdk-typescript) 1.3.0
-  (Anthropic, PBC) and [`openai`](https://github.com/openai/openai-node) 7.47.0 (OpenAI), both under the **Apache-2.0**
+- **Embedded SDKs** (`vendor/`): [`@anthropic-ai/sdk`](https://github.com/anthropics/anthropic-sdk-typescript) 1.25.0
+  (Anthropic, PBC) and [`openai`](https://github.com/openai/openai-node) 7.82.1 (OpenAI), both under the **Apache-2.0**
   licence, bundled unmodified by esbuild (340 KB and 380 KB). Licence text: [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 - **Icons** (`outils/game-icons/`): icons from [game-icons.net](https://game-icons.net) (Carl Olsen, Caro Asercion,
   Cathelineau, DarkZaitzev, Delapouite, Kier Heyl, Lorc, Skoll), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)

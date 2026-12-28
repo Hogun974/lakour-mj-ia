@@ -43,7 +43,7 @@ export class FournisseurAnthropic {
 
   async envoyer(fil, { systeme, outils, surTexte }) {
     const infos = MODELES_ANTHROPIC[this.modele] ?? {};
-    const betas = ["compact-2026-01-12"];
+    const betas = ["compact-2026-01-12", "thinking-binding-controls-2026-08-01"];
     const parametres = {
       model: this.modele,
       max_tokens: 64000,
@@ -52,7 +52,10 @@ export class FournisseurAnthropic {
       // plus de cinq minutes : le préfixe y survit) ; le fil, qui grandit à chaque appel, par le point automatique (cinq minutes).
       system: [{ type: "text", text: systeme, cache_control: { ...CACHE_PREFIXE } }],
       cache_control: { type: "ephemeral" },
-      thinking: { type: "adaptive" },
+      // Un bloc de réflexion ne vaut que pour le prompt système, les outils et le fil qui l'ont produit. Le prompt et les outils se
+      // refont à la reprise d'une séance ou au changement de personnalité : sans « drop_block », les modèles 5.6 et Fable 5.2 refusent
+      // alors la requête (400). Les blocs périmés sont laissés de côté par l'API ; le fil, lui, n'est jamais réécrit.
+      thinking: { type: "adaptive", block_binding: { prefix_mismatch_behavior: "drop_block" } },
       output_config: { effort: this.effort },
       // Les longues séances dépassent vite la fenêtre utile : l'API résume l'ancien historique d'elle-même.
       context_management: { edits: [{ type: "compact_20260112" }] },

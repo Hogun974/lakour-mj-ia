@@ -12,8 +12,8 @@ paquets npm officiels, sans autre modification que l'empaquetage en un module ES
 
 | Fichier | Paquet | Version | Licence | Auteur |
 |---|---|---|---|---|
-| `vendor/anthropic.mjs` | `@anthropic-ai/sdk` | 1.3.0 | Apache-2.0 | Anthropic, PBC |
-| `vendor/openai.mjs` | `openai` | 7.47.0 | Apache-2.0 | OpenAI |
+| `vendor/anthropic.mjs` | `@anthropic-ai/sdk` | 1.25.0 | Apache-2.0 | Anthropic, PBC |
+| `vendor/openai.mjs` | `openai` | 7.82.1 | Apache-2.0 | OpenAI |
 
 Ni l'un ni l'autre ne livre de fichier `NOTICE`. La minification supprime les commentaires ; le texte intégral de la
 licence Apache 2.0 est reproduit ci-dessous, comme l'exige son article 4. Les deux fichiers `LICENSE` d'origine ne

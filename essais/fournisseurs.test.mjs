@@ -39,10 +39,11 @@ test("Anthropic : requête complète (cache, compaction, repli, outils SANS stri
   assert.deepEqual(p.system, [{ type: "text", text: "SYS", cache_control: { type: "ephemeral", ttl: "1h" } }]);
   assert.deepEqual(p.cache_control, { type: "ephemeral" });
   assert.deepEqual(p.tools.at(-1).cache_control, { type: "ephemeral", ttl: "1h" });
-  assert.deepEqual(p.thinking, { type: "adaptive" });
+  // Prompt ou outils refaits en cours de fil : les réflexions périmées sont laissées de côté, la requête n'est pas refusée.
+  assert.deepEqual(p.thinking, { type: "adaptive", block_binding: { prefix_mismatch_behavior: "drop_block" } });
   assert.deepEqual(p.output_config, { effort: "high" });
   assert.deepEqual(p.context_management, { edits: [{ type: "compact_20260112" }] });
-  assert.deepEqual(p.betas, ["compact-2026-01-12", "server-side-fallback-2026-07-01"]);
+  assert.deepEqual(p.betas, ["compact-2026-01-12", "thinking-binding-controls-2026-08-01", "server-side-fallback-2026-07-01"]);
   assert.equal(p.fallbacks, "default");
   // « strict » fait refuser la requête (400 « compiled grammar is too large ») avec nos ~16 outils.
   assert.ok(p.tools.every(t => !("strict" in t)), "strict ne doit pas être envoyé à Anthropic");
@@ -64,7 +65,7 @@ test("Anthropic : Haiku n'a pas de repli serveur", async () => {
   const fil = f.nouveauFil();
   f.ajouterUtilisateur(fil, "x");
   await f.envoyer(fil, { systeme: "S", outils: [] });
-  assert.deepEqual(appel.params.betas, ["compact-2026-01-12"]);
+  assert.deepEqual(appel.params.betas, ["compact-2026-01-12", "thinking-binding-controls-2026-08-01"]);
   assert.ok(!("fallbacks" in appel.params));
 });
 

@@ -34,7 +34,7 @@ Le même guide est installé dans chaque monde, en deux journaux : « MJ IA — 
 
 ## 1. Ce qu'il vous faut
 
-- **Foundry VTT version 14** (testé avec la 14.370), avec sa licence. Le module ne marche pas en v13.
+- **Foundry VTT version 14** (testé avec la 14.371), avec sa licence. Le module ne marche pas en v13.
 - **Un navigateur récent pour le MJ** : Chrome, Edge ou Firefox à jour. C'est ce navigateur qui parle à l'IA : il doit
   rester ouvert pendant la partie.
 - **Un compte chez un fournisseur d'IA, avec du crédit et une clé d'API.** Le module en gère deux :
@@ -104,8 +104,9 @@ seul : c'est l'étape suivante.
 3. Dans le bloc du fournisseur choisi, collez votre clé dans **Clé API**, puis cliquez sur **Vérifier la clé**. Cette
    vérification ne coûte rien : elle liste les modèles accessibles (« Clé valide : N modèles accessibles »).
 4. **Modèle** :
-   - chez Anthropic, une liste : *Claude Opus 5.5* (recommandé, choisi par défaut), *Claude Sonnet 5.5* (moins cher),
-     *Claude Haiku 5.5* (très économique), *Claude Fable 5.1* (le plus puissant, le plus cher) ;
+   - chez Anthropic, une liste : *Claude Opus 5.5* (recommandé, choisi par défaut), *Claude Opus 5.6* (nouveau, même prix),
+     *Claude Sonnet 5.6* et *5.5* (moins chers), *Claude Haiku 5.5* (très économique), *Claude Fable 5.2* (le plus puissant)
+     et *5.1* (le plus cher) ;
    - chez OpenAI, un champ libre (`gpt-6.1-sol` par défaut), et un **Modèle d'images** (`gpt-image-2`).
 5. **Effort de réflexion** : *Moyen (recommandé)* par défaut. Plus haut, l'IA réfléchit davantage, plus lentement et
    plus cher.
@@ -140,7 +141,7 @@ Les appels sont facturés **par le fournisseur, sur votre compte**, selon sa gri
   le budget ne peut pas compter ce modèle. Seul le plafond posé chez le fournisseur vous protège alors.
 - **Ordre de grandeur** constaté à la table : de quelques dizaines de centimes à quelques dollars par séance, selon le
   modèle, l'effort et la longueur. La voix OpenAI coûte environ 2 à 3 centimes par minute.
-- Pour dépenser moins : *Claude Sonnet 5.5* ou *Haiku 5.5*, effort *Faible*, voix du navigateur (gratuite).
+- Pour dépenser moins : *Claude Sonnet 5.6* ou *Haiku 5.5*, effort *Faible*, voix du navigateur (gratuite).
 
 ## 7. Autonomie : Validation ou Autonome
 

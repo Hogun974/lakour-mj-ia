@@ -1,6 +1,6 @@
 // Outils liés aux modules tiers (scripts/outils.js) : animation (Sequencer + JB2A gratuit), meteo (FXMaster), calendrier
-// (Calendaria), butin (Item Piles). Doublures minimales calquées sur le code de ces modules (Sequencer 4.3.0, JB2A 0.9.4,
-// FXMaster 8.4.2, Calendaria 1.4.8, Item Piles 3.3.4) : appels conformes, outil absent de la liste ou refus si un module manque,
+// (Calendaria), butin (Item Piles). Doublures minimales calquées sur le code de ces modules (Sequencer 4.3.2, JB2A 0.9.5,
+// FXMaster 8.6.0, Calendaria 1.5.0, Item Piles 3.4.0) : appels conformes, outil absent de la liste ou refus si un module manque,
 // noms JB2A présents dans la vraie base, consignes du prompt par module actif. Chaque règle est rejouée sur des copies mutées
 // du moteur.  Lancer : npm run essais
 import { test } from "node:test";
@@ -13,8 +13,8 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 const RACINE = fileURLToPath(new URL("../", import.meta.url));
 
 // ---------------------------------------------------------------- Données réelles des modules
-// Base Sequencer de JB2A gratuit 0.9.4, aplatie, avec la présence de chaque fichier dans le module installé.
-const BASE_JB2A = readFileSync(new URL("./donnees/jb2a-gratuit-0.9.4.tsv", import.meta.url), "utf8").split(/\r?\n/)
+// Base Sequencer de JB2A gratuit 0.9.5, aplatie, avec la présence de chaque fichier dans le module installé.
+const BASE_JB2A = readFileSync(new URL("./donnees/jb2a-gratuit-0.9.5.tsv", import.meta.url), "utf8").split(/\r?\n/)
   .filter(l => l && !l.startsWith("#")).map(l => { const [nom, fichier, present] = l.split("\t"); return { nom, fichier, present: present === "1" }; });
 // Préréglages de FXMaster 8.4.2 qui ont une variante gratuite (const Vn de fxmaster.js) et types de particules enregistrés.
 const PRESETS_FXMASTER = ["acid-rain", "autumn-leaves", "blizzard", "blood-rain", "cloudy", "drizzle", "fog", "hail", "heat-wave",

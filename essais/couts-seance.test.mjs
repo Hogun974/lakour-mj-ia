@@ -60,7 +60,7 @@ function anthropic(modele, appels) {
 }
 
 test("prix : les quatre modèles Claude ont leur prix ; l'usage de l'API donne un coût", () => {
-  for (const m of ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5-1"]) assert.ok(prixDuModele("anthropic", m)?.entree > 0, m);
+  for (const m of ["claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-6", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-fable-5-2", "claude-fable-5-1"]) assert.ok(prixDuModele("anthropic", m)?.entree > 0, m);
   // Opus 5.5 : 200 000 × 4 + 50 000 × 0,2 + 10 000 × 20, par million : 1,01 $.
   assert.equal(Math.round(coutDe({ entree: 200000, cacheLecture: 50000, cacheEcriture: 0, sortie: 10000 }, MODELES_ANTHROPIC["claude-opus-5-5"]) * 100) / 100, 1.01);
 });

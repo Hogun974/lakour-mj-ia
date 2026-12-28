@@ -14,6 +14,10 @@ if (!process.argv[4]) { console.error("Usage : node modules/lakour-mj-ia/outils/
 const foundry = await import(pathToFileURL(join(process.argv[4], "common", "server.mjs")).href);
 globalThis.foundry = foundry;
 globalThis.CONST = foundry.CONST;
+// Foundry écrit ses refus d'éléments imbriqués dans logger et les traduit avec _loc : sans eux, la vraie erreur était masquée.
+// Un élément refusé serait jeté en silence au chargement (un dessin invisible, par exemple) : ici, c'est une erreur.
+globalThis._loc = cle => cle;
+globalThis.logger = { error: e => { throw e; }, warn: e => { throw e; }, info() {}, debug() {} };
 globalThis.CONFIG = { Token: { movement: { actions: { walk: {}, fly: {}, swim: {}, burrow: {}, climb: {}, crawl: {}, jump: {}, blink: {}, displace: {} } } } };
 // Types : tous ceux rencontrés dans nos sources (on valide la structure Foundry, pas les données propres au système).
 const racine0 = process.argv[2];
@@ -28,7 +32,7 @@ for (const m of voisins) {
   try { for (const p of JSON.parse(readFileSync(join(racine0, "..", m, "module.json"), "utf8")).packs) PACKS.set(`${m}.${p.name}`, { documentName: p.type }); } catch {}
 }
 const packs = { get: id => PACKS.get(id) ?? (id?.startsWith("dnd5e.") ? { documentName: "Item" } : undefined) };
-globalThis.game = { packs, release: { version: "14.369", generation: 14 }, system: systeme, model: new Proxy({}, { get: () => parType }), documentTypes: new Proxy({}, { get: () => [...types] }) };
+globalThis.game = { packs, release: { version: "14.371", generation: 14 }, system: systeme, model: new Proxy({}, { get: () => parType }), documentTypes: new Proxy({}, { get: () => [...types] }) };
 const classes = { Adventure: foundry.documents.BaseAdventure, Scene: foundry.documents.BaseScene, JournalEntry: foundry.documents.BaseJournalEntry, RollTable: foundry.documents.BaseRollTable,
   Item: foundry.documents.BaseItem, Actor: foundry.documents.BaseActor };
 const racine = process.argv[2];

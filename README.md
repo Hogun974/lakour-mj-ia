@@ -89,7 +89,7 @@ aucune clé ; les compagnons passent alors en mode simple (sans IA) et la partie
 
 | Quoi | Version | Où |
 |---|---|---|
-| Foundry VTT | **14** (testé avec 14.370) | [foundryvtt.com](https://foundryvtt.com) |
+| Foundry VTT | **14** (testé avec 14.371) | [foundryvtt.com](https://foundryvtt.com) |
 | Un navigateur récent pour le MJ | Chrome, Edge ou Firefox à jour | Le coffre utilise WebCrypto, la voix WebAudio et AudioWorklet. |
 | Une clé d'API | facultatif | [Anthropic](https://console.anthropic.com) pour Claude ; [OpenAI](https://platform.openai.com) pour ChatGPT, et dans tous les cas pour la voix, l'écoute et les images. |
 | La voix intégrée de Foundry (A/V) | facultatif | Mode *Audio seulement*, pour l'écoute des joueurs et les salons vocaux des Veillées ; *Audio et vidéo* pour montrer les caméras des joueurs (réglage « Caméras des joueurs permises »). |
@@ -395,8 +395,8 @@ IA, **Claude**, d'Anthropic, et relu par l'auteur, qui en répond. L'historique 
 
 ## Crédits
 
-- **SDK embarqués** (`vendor/`) : [`@anthropic-ai/sdk`](https://github.com/anthropics/anthropic-sdk-typescript) 1.3.0
-  (Anthropic, PBC) et [`openai`](https://github.com/openai/openai-node) 7.47.0 (OpenAI), tous deux sous licence
+- **SDK embarqués** (`vendor/`) : [`@anthropic-ai/sdk`](https://github.com/anthropics/anthropic-sdk-typescript) 1.25.0
+  (Anthropic, PBC) et [`openai`](https://github.com/openai/openai-node) 7.82.1 (OpenAI), tous deux sous licence
   **Apache-2.0**, empaquetés sans modification par esbuild (340 Ko et 380 Ko). Texte de la licence :
   [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 - **Icônes** (`outils/game-icons/`) : icônes de [game-icons.net](https://game-icons.net) (Carl Olsen, Caro Asercion,

@@ -3826,9 +3826,9 @@ OUTILS.push(
 // ---------------------------------------------------------------- Modules tiers : animations, météo, calendrier, butin
 // Ces outils déclarent les modules dont ils ont besoin (« modules ») : tant que l'un d'eux n'est pas actif, ils sont absents de la
 // liste proposée à l'IA (outilsDuSysteme) et, appelés quand même (vieux fil), ils refusent proprement. API lues dans le code des
-// modules : Sequencer 4.3.0 (window.Sequence, Sequencer.Database), JB2A gratuit 0.9.4 (base « jb2a » enregistrée au hook
-// sequencer.ready), FXMaster 8.4.2 (game.modules.get("fxmaster").api : presets, effects), Calendaria 1.4.8 (CALENDARIA.api),
-// Item Piles 3.3.4 (game.itempiles.API).
+// modules : Sequencer 4.3.2 (window.Sequence, Sequencer.Database), JB2A gratuit 0.9.5 (base « jb2a » enregistrée au hook
+// sequencer.ready), FXMaster 8.6.0 (game.modules.get("fxmaster").api : presets, effects), Calendaria 1.5.0 (CALENDARIA.api),
+// Item Piles 3.4.0 (game.itempiles.API).
 
 export const moduleActif = id => Boolean(globalThis.game?.modules?.get?.(id)?.active);
 const sansModules = (...ids) => {

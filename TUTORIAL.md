@@ -34,7 +34,7 @@ guide is installed in every English world, as two journals: "MJ IA — GM's Guid
 
 ## 1. What you need
 
-- **Foundry VTT version 14** (tested with 14.370), with its licence. The module does not work on v13.
+- **Foundry VTT version 14** (tested with 14.371), with its licence. The module does not work on v13.
 - **A recent browser for the GM**: up-to-date Chrome, Edge or Firefox. This browser is the one that talks to the AI: it
   must stay open during the game.
 - **An account with an AI provider, with credit and an API key.** The module supports two:
@@ -105,8 +105,9 @@ step.
 3. In the block of the chosen provider, paste your key in **API key**, then click **Check key**. The check costs
    nothing: it lists the models you can use ("Valid key: N models available").
 4. **Model**:
-   - Anthropic: a list — *Claude Opus 5.5* (recommended, the default), *Claude Sonnet 5.5* (cheaper), *Claude Haiku 5.5*
-     (very cheap), *Claude Fable 5.1* (the most powerful, the most expensive);
+   - Anthropic: a list — *Claude Opus 5.5* (recommended, the default), *Claude Opus 5.6* (new, same price),
+     *Claude Sonnet 5.6* and *5.5* (cheaper), *Claude Haiku 5.5* (very cheap), *Claude Fable 5.2* (the most powerful) and
+     *5.1* (the most expensive);
    - OpenAI: a free field (`gpt-6.1-sol` by default), and an **Image model** (`gpt-image-2`).
 5. **Reasoning effort**: *Medium (recommended)* by default. Higher means the AI thinks more, more slowly and at a higher
    cost.
@@ -140,7 +141,7 @@ Calls are billed **by the provider, to your account**, at its rates.
   budget cannot count that model. Only the cap set at the provider protects you then.
 - **Order of magnitude** seen at the table: from a few tens of cents to a few dollars per session, depending on the
   model, the effort and the length. OpenAI voice costs about 2 to 3 cents per minute.
-- To spend less: *Claude Sonnet 5.5* or *Haiku 5.5*, *Low* effort, browser voice (free).
+- To spend less: *Claude Sonnet 5.6* or *Haiku 5.5*, *Low* effort, browser voice (free).
 
 ## 7. Autonomy: approval or autonomous
 

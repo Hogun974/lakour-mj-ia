@@ -4,6 +4,20 @@ Versions du moteur MJ IA de La Kour (les modules de contenu des mondes tiennent 
 suivent `module.json` ; chaque release GitHub `v<version>` reprend la section correspondante. Avant la 0.26, le moteur
 vivait dans un dépôt commun aux mondes, dont l'historique n'est pas repris ici.
 
+## 0.50.0 — 2026-12-28
+
+- **Foundry 14.371** : code relu face à la mise à jour de sécurité du 26 novembre ; rien à changer dans le moteur, dont les
+  imports ne recréent jamais un document déjà présent.
+- **Modèles Claude** : Opus 5.6, Sonnet 5.6 et Fable 5.2 au choix. Le modèle par défaut ne change pas. Opus 5.6 et Fable 5.2
+  demandent à Anthropic une conservation des données de 30 jours. Prix de lecture du cache de Sonnet 5.5 corrigé (0,10 $).
+- **Reprise d'une séance** : quand la consigne a changé depuis une réflexion du modèle, l'API écarte cette réflexion au lieu de
+  refuser la requête (réglage `block_binding`).
+- **SDK embarqués** : `@anthropic-ai/sdk` 1.25.0, `openai` 7.82.1.
+- **Modules tiers** : appels relus dans Sequencer 4.3.2, JB2A gratuit 0.9.5, FXMaster 8.6.0, Calendaria 1.5.0,
+  Item Piles 3.4.0 et 3D Canvas 10.6.11 ; aucun changement nécessaire.
+- `outils/valider-foundry.mjs` : dit maintenant quel élément Foundry refuse, et pourquoi, au lieu de s'arrêter sur une erreur
+  qui masquait la vraie.
+
 ## 0.49.0 — 2026-11-17
 
 - Fénoir : les douze lots du jeu 3D (contrat §16 à §29). Sept outils nouveaux : `survie_affaire`, `survie_sens`, `survie_corps`,
